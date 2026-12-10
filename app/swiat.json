@@ -1,0 +1,134 @@
+{
+  "id": "latarnia",
+  "tytul": "Latarnia na Mewiej Wyspie",
+  "start": "nabrzeze",
+  "zakonczenie": "Mgła wciąż leży nad wodą, lecz statki znów widzą drogę. Latarnik wiesza na drzwiach magazynu klucz i wpisuje twoje imię do księgi portowej.",
+  "gracz": { "zdrowie": 8, "atak": 1 },
+  "progiPoziomow": [5],
+  "bonusAtakuNaPoziom": 1,
+  "lokacje": [
+    {
+      "id": "nabrzeze",
+      "nazwa": "Nabrzeże",
+      "obszar": "PORT",
+      "opis": "Przy pomoście czeka latarnik. Obok niego stoi skrzynia.",
+      "drogi": [{ "cel": "magazyn" }, { "cel": "podnoze" }]
+    },
+    {
+      "id": "magazyn",
+      "nazwa": "Magazyn",
+      "obszar": "PORT",
+      "opis": "Na półce nad mokrymi sieciami widać uchwyt na kryształ.",
+      "drogi": [{ "cel": "nabrzeze" }]
+    },
+    {
+      "id": "podnoze",
+      "nazwa": "Podnóże",
+      "obszar": "LATARNIA",
+      "opis": "Ścieżka prowadzi do podnóża latarni. Mokre stopnie znikają w górze.",
+      "drogi": [{ "cel": "szczyt" }, { "cel": "nabrzeze" }]
+    },
+    {
+      "id": "szczyt",
+      "nazwa": "Szczyt",
+      "obszar": "LATARNIA",
+      "opis": "Wiatr szarpie płaszcz. Na samym szczycie stoi lampa latarni.",
+      "drogi": [{ "cel": "podnoze" }]
+    }
+  ],
+  "npc": [
+    {
+      "id": "latarnik",
+      "nazwa": "Latarnik",
+      "lokacja": "nabrzeze",
+      "zlecenia": ["krab", "lampa"],
+      "rozmowa": {
+        "zwykla": "Pogoda się psuje, ale port jakoś dotrwa.",
+        "zlecenie": "Lampa zgasła. Mam do ciebie dwie prośby. Pozbądź się kraba, który zajął magazyn. Gdy odzyskasz kryształ, zanieś go na szczyt i uruchom lampę. Za każdą wykonaną pracę odbierzesz tu nagrodę.",
+        "poWszystkim": "Dziękuję ci za wszystko. Port jest bezpieczny, a latarnia świeci."
+      }
+    }
+  ],
+  "przedmioty": [
+    {
+      "id": "rekawice",
+      "nazwa": "Grube rękawice portowe",
+      "opis": "Dzięki nim pewniej chwytasz przeciwnika.",
+      "bonusAtaku": 2
+    },
+    {
+      "id": "krysztal",
+      "nazwa": "Błękitny kryształ",
+      "opis": "Kryształ, który pasuje do lampy latarni.",
+      "bonusAtaku": 0
+    }
+  ],
+  "zadania": [
+    {
+      "id": "krab",
+      "nazwa": "Wolny magazyn",
+      "opis": "Pozbądź się kraba, który zajął magazyn.",
+      "fakt": "pokonany_krab",
+      "nagrodaPD": 2,
+      "potwierdzenie": "Magazyn znów jest wolny. Dobra robota, oto twoja zapłata.",
+      "przypomnienie": "Krab wciąż siedzi w magazynie."
+    },
+    {
+      "id": "lampa",
+      "nazwa": "Światło dla wyspy",
+      "opis": "Zanieś kryształ na szczyt latarni i uruchom lampę.",
+      "fakt": "lampa_zapalona",
+      "nagrodaPD": 3,
+      "potwierdzenie": "Widziałem ten snop światła aż stąd. Statki znów trafią do portu. Oto twoja zapłata.",
+      "przypomnienie": "Zanieś kryształ na szczyt latarni i zapal lampę."
+    }
+  ],
+  "wrogowie": [
+    {
+      "id": "krab",
+      "nazwa": "Krab",
+      "lokacja": "magazyn",
+      "bezpieczna": "nabrzeze",
+      "zdrowie": 8,
+      "atak": 3,
+      "pd": 5,
+      "opis": "Między dwoma stosami sieci coś zazgrzytało. Krab przesuwa szczypce po posadzce. Spod jego pancerza prześwituje błękitne światło.",
+      "opisPokonany": "W magazynie jest spokojnie. Pokonany krab leży nieruchomo między sieciami."
+    }
+  ],
+  "obiekty": [
+    {
+      "rodzaj": "zabranie",
+      "id": "skrzynia",
+      "lokacja": "nabrzeze",
+      "akcja": "Otwórz skrzynię",
+      "przedmiot": "rekawice",
+      "tekst": "W skrzyni znajdujesz parę grubych rękawic portowych. Teraz możesz pewniej chwycić przeciwnika.",
+      "opisPo": "Skrzynia po rękawicach jest pusta."
+    },
+    {
+      "rodzaj": "zabranie",
+      "id": "polka",
+      "lokacja": "magazyn",
+      "akcja": "Zabierz kryształ",
+      "przedmiot": "krysztal",
+      "wymaga": "pokonany_krab",
+      "tekst": "Zdejmujesz kryształ z półki. Błękitny blask pulsuje w twojej dłoni.",
+      "opisPrzed": "Na półce nadal leży kryształ.",
+      "opisPo": "Półka jest pusta."
+    },
+    {
+      "rodzaj": "uzycie",
+      "id": "lampa",
+      "lokacja": "szczyt",
+      "akcja": "Zapal lampę",
+      "przedmiot": "krysztal",
+      "fakt": "lampa_zapalona",
+      "tekst": "Kryształ osiada w gnieździe. Snop światła przecina mgłę. Z morza odpowiada syrena.",
+      "brak": "Uchwyt lampy jest pusty. Potrzebny będzie kryształ, może został jeszcze w magazynie. Możesz zejść na dół.",
+      "juz": "Lampa już świeci.",
+      "opisPrzed": "Uchwyt lampy jest pusty.",
+      "opisPo": "Lampa świeci jasnym snopem światła."
+    }
+  ]
+}

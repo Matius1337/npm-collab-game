@@ -1,0 +1,16 @@
+{
+  "name": "latarnia",
+  "version": "1.0.0",
+  "description": "Gra tekstowa w terminalu: Latarnia na Mewiej Wyspie",
+  "type": "module",
+  "scripts": {
+    "start": "node gra.ts",
+    "check": "tsc --noEmit",
+    "test": "node --test testy/*.test.ts"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.0.2"
+  }
+}
